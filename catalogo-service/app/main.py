@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 from psycopg import OperationalError
 
 from app.database import comprobar_conexion_bd
+from app.routes.admin import router as admin_router
 from app.routes.juegos import router as juegos_router
 
 app = FastAPI(
@@ -11,6 +12,7 @@ app = FastAPI(
 )
 
 app.include_router(juegos_router)
+app.include_router(admin_router)
 
 
 @app.get("/")

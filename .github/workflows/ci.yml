@@ -78,7 +78,9 @@ jobs:
       # PRUEBAS DE INTEGRACIÓN
 
       - name: Preparar variables de entorno
-        run: cp .env.example .env
+        run: |
+          cp .env.example .env
+          echo "JWT_SECRET=$(python -c 'import secrets; print(secrets.token_hex(32))')" >> .env
 
       - name: Levantar contenedores
         run: docker compose up -d --build --wait --wait-timeout 120

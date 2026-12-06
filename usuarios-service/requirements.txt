@@ -4,3 +4,4 @@ psycopg[binary]
 sqlalchemy
 alembic
 argon2-cffi
+PyJWT

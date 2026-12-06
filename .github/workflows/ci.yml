@@ -80,11 +80,7 @@ jobs:
       - name: Preparar variables de entorno
         run: |
           cp .env.example .env
-
-          # Generar una clave JWT temporal para las pruebas
-          echo "JWT_SECRET=$(python -c 'import secrets; print(secrets.token_hex(32))')" >> .env
-
-          # Verificar la configuración sin mostrar secretos
+          printf '\nJWT_SECRET=%s\n' "$(python -c 'import secrets; print(secrets.token_hex(32))')" >> .env
           docker compose config --quiet
 
       - name: Levantar contenedores

@@ -1,5 +1,12 @@
-
 terraform {
+  cloud {
+    organization = "cc-recomendador"
+
+    workspaces {
+      name = "cc-terraform-lab"
+    }
+  }
+
   required_providers {
     docker = {
       source  = "kreuzwerker/docker"
@@ -7,6 +14,7 @@ terraform {
     }
   }
 }
+
 
 provider "docker" {}
 

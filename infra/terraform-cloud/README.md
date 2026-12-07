@@ -101,7 +101,7 @@ En el estado intermedio había **18 recursos administrados** y **3 fuentes de da
 - `allowed_http_cidr` es una variable de entrada; no se publica una IP personal fija dentro del código.
 - `.gitignore` excluye `.terraform/`, `*.tfstate`, `*.tfstate.*`, `*.tfvars`, `*.tfvars.json`, planes y archivos de bloqueo temporales.
 - **No subir** tokens, claves de AWS ni estados que puedan contener información sensible a Git. El código aportado en este proyecto no incluye claves AWS incrustadas.
-- Como mejora de reproducibilidad, conviene incluir en el repositorio el archivo **`.terraform.lock.hcl`**, generado por `terraform init`, si está disponible; no venía en el ZIP revisado.
+- Se incluye el archivo .terraform.lock.hcl para fijar las versiones de los proveedores y garantizar una mayor reproducibilidad de la infraestructura.
 
 ## 5. Control de costes
 
@@ -295,7 +295,7 @@ La destrucción de estos 18 recursos no implica automáticamente que toda la cue
 
 Con este trabajo se ha demostrado que Terraform permite describir una infraestructura, desplegarla de forma repetible, identificar desviaciones frente a la configuración declarada y corregirlas. También se ha comprobado la destrucción de los recursos del laboratorio para controlar los costes.
 
-**Posibles mejoras para una siguiente fase:** sustituir Nginx por los contenedores reales del recomendador; montar y utilizar el EBS para persistencia, comprobando los datos; guardar `.terraform.lock.hcl`; y documentar una prueba específica de acceso mediante AWS Systems Manager.
+**Posibles mejoras para una siguiente fase:** sustituir Nginx por los contenedores reales del recomendador; montar y utilizar el EBS para persistencia, comprobando los datos; y documentar una prueba específica de acceso mediante AWS Systems Manager.
 
 ## 10. Referencias técnicas
 
